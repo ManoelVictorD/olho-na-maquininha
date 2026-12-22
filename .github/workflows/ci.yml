@@ -1,0 +1,284 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint-test-build:
+    name: lint + testes + build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Setup Node.js 24.24.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci --ignore-scripts
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Lint de design (A160, tokens)
+        run: npm run design-lint
+      - name: Código morto e dependência sem uso (Knip)
+        run: npm run knip
+      - name: Links relativos da documentação
+        run: npm run links
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Testes com cobertura (threshold ratchet)
+        run: npm run test:coverage
+      - name: Build (Vite)
+        run: npm run build
+      - name: Orçamento de performance e frescor da fonte
+        run: |
+          npm run perf-budget
+          npm run check:frescor
+
+  audit:
+    name: Auditoria de dependências
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 24.24.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci --ignore-scripts
+      - name: Auditoria de dependências (npm audit)
+        run: npm audit --audit-level=high
+
+  gitleaks:
+    name: Gitleaks (histórico completo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validar configuração do Gitleaks (trava A51)
+        run: |
+          if [ -f .gitleaks.toml ]; then
+            grep -q '^\[extend\]' .gitleaks.toml && grep -q 'useDefault = true' .gitleaks.toml || { echo "FALHA (A51): .gitleaks.toml sem extend useDefault"; exit 1; }
+            echo "A51 OK: .gitleaks.toml estende a config padrão"
+          else
+            echo "A51 OK: sem .gitleaks.toml customizado"
+          fi
+      - name: Gitleaks detect
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+          GITLEAKS_VERSION: 8.28.0
+
+  trivy:
+    name: Trivy (arquivos e lockfiles)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Trivy fs scan (CRITICAL e HIGH bloqueiam)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL,HIGH
+          exit-code: "1"
+          format: table
+
+  semgrep:
+    name: Semgrep (SAST)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Instalar Semgrep
+        run: pipx install semgrep==1.188.0
+      - name: Semgrep SAST (ERROR bloqueia) e SARIF
+        run: semgrep scan --config auto --severity ERROR --error --sarif --output semgrep.sarif --exclude node_modules --exclude dist --exclude package-lock.json --exclude coverage
+      - name: Enviar SARIF ao code scanning
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          sarif_file: semgrep.sarif
+
+  codeql:
+    name: CodeQL (security-extended)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Inicializar CodeQL (security-extended)
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+      - name: Analisar com CodeQL
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          category: "/language:javascript-typescript"
+
+  dependency-review:
+    name: Dependency review (PRs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Dependency review (HIGH e CRITICAL bloqueiam o PR)
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+
+  sbom:
+    name: SBOM (CycloneDX)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 24.24.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci --ignore-scripts
+      - name: Gerar SBOM (CycloneDX)
+        run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
+      - name: Publicar SBOM como artefato
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom.cdx.json
+          retention-days: 90
+
+  lockfile:
+    name: Verificar actions.lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Instalar gh actions-lock
+        run: gh extension install github/gh-actions-lock --pin v0.5.1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verificar lockfile
+        run: gh actions-lock --verify
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  zizmor:
+    name: Zizmor (auditoria dos workflows)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Auditar workflows com zizmor
+        uses: zizmorcore/zizmor-action@bd12b495c90993a4301c73398142281a61499af3 # v0.9.0
+        with:
+          inputs: .github/workflows/
+          advanced-security: false
+          online-audits: false
+
+  console-check:
+    name: Console silencioso (A39)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 24.24.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci --ignore-scripts
+      - name: Confirmar Chrome pré-instalado no runner
+        run: |
+          command -v google-chrome || command -v chromium || command -v chromium-browser || { echo "Chrome não encontrado no runner"; exit 1; }
+      - name: Build (Vite)
+        run: npm run build
+      - name: Servir o build (vite preview)
+        run: |
+          nohup npx vite preview --host 127.0.0.1 --port 4173 --strictPort > /tmp/vite-preview.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -s -o /dev/null --max-time 2 http://127.0.0.1:4173/olho-na-maquininha/; then
+              echo "preview no ar"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "vite preview não subiu"; cat /tmp/vite-preview.log; exit 1
+      - name: Console silencioso (A39)
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: node scripts/console-check.mjs http://127.0.0.1:4173/olho-na-maquininha/
+      - name: Gate visual (regressão, axe e console zero)
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: npm run visual-check
+
+  drill-rollback:
+    name: Drill de rollback (ESP-10)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 24.24.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - name: Instalar dependências e buildar o artefato do Pages
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Drill de rollback exercitado com RTO medido
+        run: node scripts/drill-rollback.mjs

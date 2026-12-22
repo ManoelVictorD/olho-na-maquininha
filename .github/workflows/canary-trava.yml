@@ -1,0 +1,33 @@
+name: Canário A49 (trava)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  canary:
+    name: URL do canário presente (README + THREAT-MODEL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Conferir canário plantado (sem acessar a URL)
+        run: |
+          padrao='https://([a-z0-9-]+\.)?canarytokens\.[a-z]+/'
+          grep -Eq "$padrao" README.md || { echo "FALHA: canário ausente no README"; exit 1; }
+          grep -Eq "$padrao" THREAT-MODEL.md || { echo "FALHA: canário ausente no THREAT-MODEL"; exit 1; }
+          url_readme=$(grep -Eo "$padrao[^ )]+" README.md | head -1)
+          url_threat=$(grep -Eo "$padrao[^ )]+" THREAT-MODEL.md | head -1)
+          [ "$url_readme" = "$url_threat" ] || { echo "FALHA: URLs do canário diferentes"; exit 1; }
+          echo "Canário A49 presente e idêntico nos dois arquivos, URL nunca acessada."

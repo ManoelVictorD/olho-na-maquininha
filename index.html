@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Jogo de cenas presenciais de golpe de Natal: confira valor, visor e cartão e decida pagar, conferir ou recusar a maquininha. Fonte Febraban via Agência Brasil, 17/12/2026."
+    />
+    <meta name="theme-color" content="#33123c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Olho na Maquininha: confira antes de digitar a senha" />
+    <meta property="og:description" content="Cenas de golpe presencial no Natal: pode pagar, pare e confira ou recuse e saia. Treino em linguagem simples, sem senha de verdade." />
+    <meta property="og:url" content="https://manoelvictord.github.io/olho-na-maquininha/" />
+    <meta property="og:image" content="https://manoelvictord.github.io/olho-na-maquininha/screenshots/jogo-desktop.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Olho na Maquininha",
+        "url": "https://manoelvictord.github.io/olho-na-maquininha/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pt-BR",
+        "description": "Jogo de cenas presenciais de golpe de Natal: confira valor, visor e cartão antes de decidir.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Olho na Maquininha: confira antes de digitar a senha</title>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o jogo</a>
+    <div id="app" data-estado="carregando" aria-busy="true">
+      <p class="carregando-texto" role="status">
+        Carregando o balcão de treino...
+      </p>
+    </div>
+    <noscript>
+      <p>
+        Este jogo precisa de JavaScript para jogar as cenas. Sem ele, leia o
+        resumo no README do repositório: a Febraban listou em 17/12/2026
+        cinco golpes das compras de Natal, incluindo troca do cartão,
+        visor quebrado cobrando valor maior e golpe do presente na
+        entrega (Febraban via Agência Brasil). Confira valor, visor e
+        cartão antes de digitar qualquer senha.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

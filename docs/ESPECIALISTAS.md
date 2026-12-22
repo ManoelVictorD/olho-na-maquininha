@@ -1,0 +1,77 @@
+# Especialistas por disciplina: olho-na-maquininha
+
+Vereditos conferidos na passada ESP-01 a ESP-07 de 22/12/2026, com a
+numeração do ROSTER oficial (ESP-01 produto, ESP-02 arquitetura,
+ESP-03 UX/UI, ESP-04 front-end, ESP-05 back-end/API, ESP-06
+dados/BI, ESP-07 mobile, e assim por diante até ESP-21). A versão de
+nascimento trazia os códigos fora do ROSTER; a evidência foi
+preservada e redistribuída para o departamento certo nesta passada.
+Amarração: árvore resultante desta passada, marcada pela tag v1.0.0
+e pela release com SBOM; push novo invalida o veredito afetado.
+N/A só por superfície inexistente, com o motivo na linha.
+
+- ESP-01 Produto/requisitos: PASSA. Dor, persona, JTBD, North Star,
+  métrica de guarda e critérios de aceite em `docs/PRODUTO.md`, com
+  fonte nomeada e datada e aviso de que nenhuma cena pede senha de verdade.
+- ESP-02 Arquitetura de software: PASSA. Núcleo puro em `src/core`
+  e interface fina em `src/ui`, decisão em `docs/architecture.md`.
+- ESP-03 UX/UI/design system: PASSA. Identidade de balcão de feira noturno com maquininha com tokens versionados em `docs/DESIGN.md`, estados
+  completos e QA visual com baselines nos 3 tamanhos.
+- ESP-04 Front-end: PASSA. TypeScript tipado, CSP fechada, sem
+  innerHTML, console silencioso e axe sem critical ou serious.
+- ESP-05 Back-end/API: N/A. Sem servidor, API ou banco: jogo
+  estático 100% local, superfície inexistente.
+- ESP-06 Dados/BI: PASSA. Cenas com fonte, data e validade que
+  reprova o CI ao vencer, dicionário em
+  `docs/DICIONARIO-DE-DADOS.md` e histórico local validado.
+- ESP-07 Mobile/PWA: PASSA. Responsivo na matriz de 320 a 1920 px e
+  paisagens, manifest instalável com ícones PNG, maskable distinto,
+  shortcut para âncora real, screenshots do diálogo de instalação e
+  service worker network-first; share_target N/A justificado em
+  `docs/MOBILE.md`.
+- ESP-08 Desktop: N/A. Sem aplicativo desktop; a web responsiva
+  cobre computador, tablet e celular.
+- ESP-09 IoT/embarcado: N/A. Sem firmware nem hardware.
+- ESP-10 Cloud/DevOps/SRE: PASSA. GitHub Pages com uptime horário,
+  security.txt, workflows pinados por SHA com actions.lock, SLO com
+  alvo numérico e orçamento de erro em `docs/SLO.md` e retorno de
+  versão em `docs/ROLLBACK.md` (passada ESP-08 a ESP-14 de
+  22/12/2026, 13:30). Drill de rollback exercitado em 22/12/2026
+  15:40: falha injetada no artefato do Pages, detecção pelo
+  health-check, retorno ao artefato anterior e RTO medido de 0,012
+  segundos, dentro do alvo de 60 segundos do SLO; script
+  `scripts/drill-rollback.mjs` rodando no CI (job `drill-rollback`)
+  e saída real registrada em `docs/DRILL-ROLLBACK.md`.
+- ESP-11 Segurança ofensiva: PASSA. Teste adversário documentado e
+  DAST ZAP com `fail_action: true`, gate de alerta alto e regras
+  justificadas em `.zap/rules.tsv` (22/12/2026, 13:30).
+- ESP-12 Segurança defensiva/AppSec: PASSA. CSP restritiva,
+  Dependabot com cooldown e auditoria bloqueante, secret scanning
+  com push protection ligados no repositório.
+- ESP-13 Privacidade/LGPD/governança de IA: PASSA. Sem coleta, sem
+  conta, histórico local apagável, `PRIVACY.md`; o produto ensina
+  governança de IA sem usar modelo algum.
+- ESP-14 QA/testes: PASSA. Unidade, interface, fuzz, mutação com
+  break de 100%, regressão visual com teto de diff declarado.
+- ESP-15 Performance: PASSA. Orçamento de celular declarado e
+  medido no CI, fontes só latinas, Lighthouse com teto.
+- ESP-16 Acessibilidade: PASSA. Skip link com âncora real, teclado
+  completo, foco visível, movimento reduzido e axe no gate.
+- ESP-17 Código limpo/higiene: PASSA. Lint, typecheck e formato
+  reais que reprovam, sem travessão em material.
+- ESP-18 Documentação/DX: PASSA. README com fonte e honestidade
+  sobre o limite, matriz de testes, ameaça, design e produto.
+- ESP-19 Release/supply chain: PASSA. Actions por SHA com
+  actions.lock, SBOM na release da tag v1.0.0, Scorecard e retorno
+  de versão em `docs/ROLLBACK.md` (republicação do commit bom ou
+  commit de reversão, sem reescrever a main), exercitado pelo drill
+  `scripts/drill-rollback.mjs` no CI com registro em
+  `docs/DRILL-ROLLBACK.md`.
+- ESP-20 Observabilidade/incidente: PASSA. Uptime de Pages,
+  security.txt, `INCIDENT-RESPONSE.md` na raiz e SLO numérico em
+  `docs/SLO.md`: disponibilidade de 99,5% das verificações horárias
+  do mês (orçamento de erro de no máximo 3 verificações), peso no
+  celular dentro do teto gzip e RTO de rollback de até 60 segundos.
+- ESP-21 Dados/ML/IA: N/A. Nenhum modelo, inferência ou dado de
+  treino neste produto; inteligência artificial é o tema do jogo,
+  não um componente dele.

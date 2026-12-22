@@ -1,0 +1,56 @@
+{
+  "description": "Olho na Maquininha: jogo de cenas presenciais de golpe de Natal em pt-BR (Febraban via Agência Brasil, 17/12/2026). Confira valor, visor e cartão, marque as conferências e decida: pode pagar, pare e confira ou recuse e saia. Placar, pontos, patente e acessibilidade. Treino didático, 100% local, sem conta, sem coleta e sem senha de verdade.",
+  "devDependencies": {
+    "@eslint/js": "9.39.2",
+    "@types/pngjs": "^6.0.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "eslint": "9.39.1",
+    "globals": "16.5.0",
+    "jsdom": "27.4.0",
+    "knip": "6.57.0",
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.65.2",
+    "pngjs": "^7.0.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.48.1",
+    "vite": "^6.4.4",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "name": "olho-na-maquininha",
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8",
+    "tinypool": "2.2.0"
+  },
+  "private": true,
+  "scripts": {
+    "design-lint": "node scripts/design-lint.mjs",
+    "build": "tsc --noEmit && vite build",
+    "check:frescor": "node scripts/check-frescor.mjs",
+    "console-check": "node scripts/console-check.mjs",
+    "dev": "vite",
+    "format-check": "node scripts/format-check.mjs",
+    "knip": "knip",
+    "links": "node scripts/verificar-links.mjs",
+    "lint": "eslint .",
+    "mutation": "node scripts/mutation-check.mjs",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "preview": "vite preview",
+    "screenshot": "node tests/visual-regression.mjs --so-screenshot",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "visual-check": "node tests/visual-regression.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1"
+  }
+}

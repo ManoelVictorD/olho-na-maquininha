@@ -1,0 +1,12 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: formato
+        name: formato sem travessao
+        entry: node scripts/format-check.mjs
+        language: system
+        pass_filenames: false

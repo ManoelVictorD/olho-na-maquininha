@@ -1,0 +1,25 @@
+{
+  "projeto": "olho-na-maquininha",
+  "tipo": "jogo de cenas presenciais",
+  "arquetipo": "balcao de feira noturno com cena, maquininha de visor mono e tres decisoes solidas",
+  "layout": "cabecalho noturno ameixa, abas, placar em faixa, grade cena com maquininha e coluna de conferencias e decisoes, retorno abaixo",
+  "paleta": [
+    "#f6ecd9",
+    "#33123c",
+    "#e8a812",
+    "#14663c",
+    "#b3261e"
+  ],
+  "tipografia": [
+    "Archivo Variable",
+    "JetBrains Mono Variable"
+  ],
+  "movimento": "animacao curta de retorno em CSS, movimento reduzido respeitado",
+  "objetoAssinatura": "maquininha com visor verde mono, valor combinado, cartao e teclado em grade",
+  "antiReferencias": [
+    "caixa de mensagens",
+    "molde documental",
+    "dashboard de cards",
+    "paleta Armadaine"
+  ]
+}
