@@ -21,7 +21,7 @@ provedor e não deste repositório; o procedimento completo está em
 `docs/ROLLBACK.md` e o alvo de RTO do mecanismo está em
 `docs/SLO.md`.
 
-## Execução registrada em 22/12/2026, 15:40 (America/Sao_Paulo)
+## Execução registrada em 21/12/2026, 23:40 (America/Sao_Paulo)
 
 ```text
 [2026-12-22T02:40:51.904Z] deploy da versao anterior: saudavel (titulo esperado e security.txt 200)

@@ -36,8 +36,9 @@ N/A só por superfície inexistente, com o motivo na linha.
   security.txt, workflows pinados por SHA com actions.lock, SLO com
   alvo numérico e orçamento de erro em `docs/SLO.md` e retorno de
   versão em `docs/ROLLBACK.md` (passada ESP-08 a ESP-14 de
-  22/12/2026, 13:30). Drill de rollback exercitado em 22/12/2026
-  15:40: falha injetada no artefato do Pages, detecção pelo
+  22/12/2026, 13:30). Drill de rollback exercitado em 21/12/2026
+  23:40 (horário do log da execução, conferido na passada
+  ESP-08 a ESP-14 de 22/12/2026, 13:30): falha injetada no artefato do Pages, detecção pelo
   health-check, retorno ao artefato anterior e RTO medido de 0,012
   segundos, dentro do alvo de 60 segundos do SLO; script
   `scripts/drill-rollback.mjs` rodando no CI (job `drill-rollback`)
