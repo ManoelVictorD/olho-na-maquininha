@@ -11,7 +11,7 @@ Jogo estático de página única, sem servidor e sem rede em tempo de uso.
 - `src/ui/dom.ts`: ajudantes de DOM sem innerHTML.
 - `src/ui/app.ts`: interface do turno no caixa, gaveta de seções, fases e teclado. Abaixo de 820
   linhas, sem monolito.
-- `src/index.css`: tokens e identidade do turno no caixa.
+- `src/index.css`: folha de entrada que importa `src/styles/*.css` (fontes e tokens, casca, mesa e recibo, terminal e cupons, placar e decisões, bilhete e livro, responsivo) na ordem da cascata.
 - `tests/visual-regression.mjs`: gate visual conjunto.
 - `scripts/`: console, performance, frescor, mutação, teclado, formato
   e links.

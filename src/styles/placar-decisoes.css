@@ -1,0 +1,169 @@
+/* Placar como visor solto sobre a mesa, não barra cheia. */
+.visor-placar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-2) var(--espaco-3);
+  max-width: var(--mesa-largura);
+  margin: 0 auto var(--espaco-3);
+  padding: var(--espaco-2) var(--espaco-3);
+  background: var(--visor-fundo);
+  border-radius: var(--raio-cupom);
+  box-shadow: inset 0 0 1.5rem var(--terminal-borda), 0 0.75rem 1.5rem var(--sombra-papel);
+  font-family: var(--fonte-recibo);
+  font-weight: var(--peso-forte);
+  color: var(--visor-texto);
+}
+
+.visor-progresso {
+  flex: 1 1 var(--progresso-largura);
+  height: var(--progresso-altura);
+  accent-color: var(--mostarda);
+}
+
+/* Conferências no papel e teclas físicas de decisão. */
+.mesa-lado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  padding-top: var(--espaco-3);
+}
+
+.confere-papel {
+  margin: 0;
+  padding: var(--espaco-3);
+  background: var(--papel-claro);
+  border: 2px dashed var(--conferir);
+  border-radius: var(--raio-papel);
+  box-shadow: 0 0.75rem 1.5rem var(--sombra-papel);
+  display: grid;
+  gap: var(--espaco-1);
+}
+
+.confere-papel legend {
+  padding: 0 var(--espaco-1);
+  background: var(--papel-claro);
+  font-family: var(--fonte-recibo);
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--letra-carimbo);
+  text-transform: uppercase;
+  color: var(--ameixa-escura);
+}
+
+.confere-item {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-height: var(--alvo);
+  padding: var(--espaco-1) 0;
+  border-bottom: 1px dashed var(--linha);
+  font-weight: var(--peso-medio);
+  cursor: pointer;
+}
+
+.confere-item:last-child { border-bottom: 0; }
+
+.confere-item input {
+  width: var(--marca-caixa);
+  height: var(--marca-caixa);
+  flex: none;
+  accent-color: var(--pagar);
+}
+
+.teclas-rotulo {
+  margin: var(--espaco-4) auto var(--espaco-2);
+  max-width: var(--mesa-largura);
+  font-family: var(--fonte-recibo);
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--letra-aberta);
+  text-transform: uppercase;
+  color: var(--ameixa-escura);
+}
+
+.teclas-decisao {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaco-2);
+  max-width: var(--mesa-largura);
+  margin: 0 auto;
+}
+
+.tecla-decisao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  min-height: var(--alvo-tecla);
+  padding: var(--espaco-2);
+  border: 0;
+  border-radius: var(--raio-tecla);
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-maior);
+  font-weight: var(--peso-maximo);
+  letter-spacing: var(--letra-carimbo);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.tecla-numero {
+  font-family: var(--fonte-recibo);
+  font-size: var(--texto-menor);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  padding: var(--espaco-0) var(--espaco-1);
+}
+
+.tecla-pagar {
+  background: var(--pagar);
+  color: var(--papel-claro);
+  box-shadow: 0 7px 0 var(--pagar-escuro), 0 1rem 1.5rem var(--sombra-papel);
+}
+
+.tecla-conferir {
+  background: var(--mostarda);
+  color: var(--tinta);
+  box-shadow: 0 7px 0 var(--conferir), 0 1rem 1.5rem var(--sombra-papel);
+}
+
+.tecla-recusar {
+  background: var(--recusar);
+  color: var(--papel-claro);
+  box-shadow: 0 7px 0 var(--recusar-escuro), 0 1rem 1.5rem var(--sombra-papel);
+}
+
+.tecla-decisao:hover:not(:disabled) { transform: translateY(-2px); }
+
+.tecla-decisao:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 var(--terminal-borda);
+}
+
+.tecla-decisao:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.tecla-certa {
+  outline: 4px solid var(--ameixa-escura);
+  outline-offset: 3px;
+  opacity: 1;
+}
+
+.tecla-certa .tecla-nome::after { content: " ✓"; }
+
+.botao-pausa {
+  align-self: flex-start;
+  min-height: var(--alvo);
+  padding: var(--espaco-1) var(--espaco-3);
+  background: transparent;
+  border: 2px solid var(--tinta-suave);
+  border-radius: var(--raio-pilula);
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-forte);
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.botao-pausa:hover { background: var(--papel-claro); }
+

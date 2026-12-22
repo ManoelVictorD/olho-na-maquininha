@@ -2,6 +2,14 @@
 
 ## Não lançado
 
+- Extração do monolito de estilo de 979 linhas reprovado em
+  higiene-codigo-limpo na auditoria quíntupla de 22/12/2026: regras
+  em src/styles/ por responsabilidade, importadas por src/index.css
+  na ordem exata da cascata, com regressão nomeada em
+  tests/estilos-extraidos.test.ts e CSS do build idêntico byte a
+  byte. Baseline do design-lint corrigida para o theme-color atual,
+  igual ao token --ameixa-escura.
+
 - Redesenho da interface após reprovação do AUD-01 na auditoria
   especializada de 22/12/2026: turno no caixa com trilho lateral,
   recibo serrilhado, terminal, cupons de turno e teclas físicas,

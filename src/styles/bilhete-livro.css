@@ -1,0 +1,184 @@
+/* Bilhete de retorno ou pausa, impresso abaixo da mesa. */
+.bilhete {
+  max-width: var(--mesa-largura);
+  margin: var(--espaco-4) auto 0;
+  padding: var(--espaco-3);
+  background: var(--papel-claro);
+  border-left: var(--borda-bilhete) solid var(--ameixa);
+  box-shadow: 0 0.75rem 1.5rem var(--sombra-papel);
+  display: grid;
+  gap: var(--espaco-2);
+  justify-items: start;
+  animation: imprimir 240ms ease;
+}
+
+.bilhete h2 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  color: var(--ameixa-escura);
+}
+
+.bilhete p { margin: 0; }
+.bilhete-certo { border-left-color: var(--pagar); }
+.bilhete-errado { border-left-color: var(--recusar); }
+.bilhete-pausa { border-left-color: var(--mostarda); }
+
+@keyframes imprimir {
+  from { transform: translateY(-0.5rem); opacity: 0.4; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Recibo final e revisão. */
+.recibo-fim {
+  max-width: var(--recibo-fim-largura);
+  margin: 0 auto;
+  display: grid;
+  gap: var(--espaco-2);
+}
+
+.fim-placar {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: var(--fim-numero);
+  font-weight: var(--peso-maximo);
+  color: var(--ameixa-escura);
+}
+
+.fim-patente {
+  margin: 0;
+  font-family: var(--fonte-recibo);
+  font-weight: var(--peso-forte);
+  color: var(--ameixa);
+}
+
+.fim-decisoes,
+.livro-historico {
+  margin: 0;
+  padding-left: var(--espaco-3);
+}
+
+.revisao {
+  display: grid;
+  gap: var(--espaco-1);
+}
+
+.revisao-item {
+  padding: var(--espaco-1) var(--espaco-2);
+  border-left: var(--borda-marca) solid var(--pagar);
+  background: var(--papel);
+}
+
+.revisao-item.troca { border-left-color: var(--recusar); }
+.revisao-item h4 { margin: 0 0 var(--espaco-0); font-family: var(--fonte-titulo); }
+.revisao-item p { margin: 0; }
+
+/* Livro-caixa: cenas e histórico em linhas, com carimbo da decisão. */
+.livro-caixa {
+  max-width: var(--livro-largura);
+  margin: 0 auto;
+  padding: var(--espaco-4);
+  background: var(--papel-claro);
+  border-radius: var(--raio-papel);
+  box-shadow: 0 1rem 2rem var(--sombra-papel);
+}
+
+.livro-titulo {
+  margin: 0 0 var(--espaco-2);
+  font-family: var(--fonte-titulo);
+  font-size: var(--titulo-livro);
+  font-weight: var(--peso-maximo);
+  color: var(--ameixa-escura);
+}
+
+.livro-ferramentas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  margin: var(--espaco-3) 0;
+}
+
+.livro-busca,
+.livro-filtro {
+  min-height: var(--alvo-campo);
+  padding: var(--espaco-1) var(--espaco-2);
+  border: 2px solid var(--ameixa);
+  border-radius: var(--raio-cupom);
+  background: var(--papel-claro);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.livro-busca { flex: 1 1 var(--largura-busca); }
+
+.livro-linhas { display: grid; }
+
+.linha-cena {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  padding: var(--espaco-3) 0;
+  border-top: 1px dashed var(--linha);
+}
+
+.linha-local {
+  margin: 0;
+  font-family: var(--fonte-recibo);
+  font-size: var(--texto-miudo);
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--letra-aberta);
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.linha-texto h3 {
+  margin: var(--espaco-0) 0 var(--espaco-1);
+  font-family: var(--fonte-titulo);
+  color: var(--ameixa-escura);
+}
+
+.linha-texto p { margin: 0 0 var(--espaco-1); }
+
+.carimbo-decisao {
+  flex: none;
+  margin: var(--espaco-1) 0 0;
+  padding: var(--espaco-0) var(--espaco-2);
+  border: 3px solid currentColor;
+  border-radius: var(--raio-papel);
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-menor);
+  font-weight: var(--peso-maximo);
+  letter-spacing: var(--letra-carimbo);
+  text-transform: uppercase;
+  transform: rotate(3deg);
+}
+
+.carimbo-pagar { color: var(--pagar); }
+.carimbo-conferir { color: var(--conferir); }
+.carimbo-recusar { color: var(--recusar); }
+
+.livro-vazio,
+.livro-erro {
+  display: grid;
+  gap: var(--espaco-2);
+  justify-items: center;
+  margin: var(--espaco-3) 0;
+  padding: var(--espaco-4) var(--espaco-3);
+  border: 2px dashed var(--linha);
+  text-align: center;
+}
+
+.livro-erro {
+  border-color: var(--recusar);
+  color: var(--recusar);
+}
+
+.livro-vazio p,
+.livro-erro p { margin: 0; }
+
+.livro-historico li {
+  padding: var(--espaco-1) 0;
+  border-bottom: 1px dashed var(--linha);
+  font-family: var(--fonte-recibo);
+}
+

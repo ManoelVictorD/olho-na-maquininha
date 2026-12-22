@@ -27,7 +27,7 @@ apertar. Cenas e histórico viram livro-caixa em linhas com carimbo
 da decisão, sem grade de cartões. No celular o trilho vira topo
 compacto e as teclas empilham.
 
-Tokens versionados em `src/index.css`: papel #f3e7cf, papel claro
+Tokens versionados em `src/styles/fontes-tokens.css` (importado por `src/index.css`): papel #f3e7cf, papel claro
 #fffaf0, tinta #2a1530, ameixa #4a1d52, ameixa escura #2e1038, pagar
 #14663c, conferir #8a5a00, recusar #b3261e, mostarda #e8a812, foco
 #7a2e8f, visor #16241a com texto #b7f0b1. Tipografia auto-hospedada

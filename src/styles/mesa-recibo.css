@@ -1,0 +1,143 @@
+/* Mesa: papel pautado de livro-caixa com luz de feira no canto. */
+.palco {
+  min-height: var(--altura-palco);
+  padding: var(--espaco-4);
+  background:
+    radial-gradient(38rem 22rem at 88% -6%, var(--mostarda-clara) 0, transparent 62%),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 2rem, var(--linha) 2rem, var(--linha) calc(2rem + 1px)),
+    var(--papel);
+}
+
+.mesa {
+  display: grid;
+  grid-template-columns: minmax(0, var(--mesa-terminal)) minmax(0, 1fr);
+  gap: var(--espaco-4);
+  align-items: start;
+  max-width: var(--mesa-largura);
+  margin: 0 auto;
+}
+
+.mesa-terminal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Recibo térmico serrilhado saindo do terminal. */
+.recibo {
+  position: relative;
+  width: 100%;
+  padding: var(--espaco-3) var(--espaco-3) var(--espaco-4);
+  background: var(--papel-claro);
+  border-radius: var(--raio-papel) var(--raio-papel) 0 0;
+  box-shadow: 0 1rem 2rem var(--sombra-papel);
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(100% - 0.625rem), 97.5% 100%, 95% calc(100% - 0.625rem),
+    92.5% 100%, 90% calc(100% - 0.625rem), 87.5% 100%, 85% calc(100% - 0.625rem),
+    82.5% 100%, 80% calc(100% - 0.625rem), 77.5% 100%, 75% calc(100% - 0.625rem),
+    72.5% 100%, 70% calc(100% - 0.625rem), 67.5% 100%, 65% calc(100% - 0.625rem),
+    62.5% 100%, 60% calc(100% - 0.625rem), 57.5% 100%, 55% calc(100% - 0.625rem),
+    52.5% 100%, 50% calc(100% - 0.625rem), 47.5% 100%, 45% calc(100% - 0.625rem),
+    42.5% 100%, 40% calc(100% - 0.625rem), 37.5% 100%, 35% calc(100% - 0.625rem),
+    32.5% 100%, 30% calc(100% - 0.625rem), 27.5% 100%, 25% calc(100% - 0.625rem),
+    22.5% 100%, 20% calc(100% - 0.625rem), 17.5% 100%, 15% calc(100% - 0.625rem),
+    12.5% 100%, 10% calc(100% - 0.625rem), 7.5% 100%, 5% calc(100% - 0.625rem),
+    2.5% 100%, 0 calc(100% - 0.625rem)
+  );
+}
+
+.recibo-cabeca {
+  margin: 0 0 var(--espaco-2);
+  padding-bottom: var(--espaco-1);
+  border-bottom: var(--borda-fina) dashed var(--linha);
+  font-family: var(--fonte-recibo);
+  font-size: var(--texto-miudo);
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--letra-aberta);
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
+.recibo-titulo {
+  margin: 0 0 var(--espaco-2);
+  font-family: var(--fonte-titulo);
+  font-size: var(--titulo-recibo);
+  font-weight: var(--peso-maximo);
+  line-height: var(--linha-titulo);
+  color: var(--ameixa-escura);
+  text-wrap: balance;
+}
+
+.recibo-texto { margin: 0 0 var(--espaco-2); }
+
+.recibo-linhas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recibo-linha {
+  display: grid;
+  gap: var(--espaco-0);
+  padding: var(--espaco-2) 0;
+  border-top: 1px dashed var(--linha);
+}
+
+.recibo-linha strong {
+  font-family: var(--fonte-recibo);
+  letter-spacing: var(--letra-carimbo);
+  text-transform: uppercase;
+}
+
+.recibo-linha-pagar strong { color: var(--pagar); }
+.recibo-linha-conferir strong { color: var(--conferir); }
+.recibo-linha-recusar strong { color: var(--recusar); }
+
+.recibo-pe {
+  margin: var(--espaco-2) 0 0;
+  padding-top: var(--espaco-2);
+  border-top: var(--borda-fina) dashed var(--linha);
+  font-family: var(--fonte-recibo);
+  font-size: var(--texto-menor);
+  text-align: center;
+  color: var(--tinta-suave);
+}
+
+.recibo-dados {
+  display: grid;
+  gap: var(--espaco-1);
+  margin: var(--espaco-2) 0;
+}
+
+.recibo-dado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espaco-1);
+  padding: var(--espaco-1) 0;
+  border-top: 1px dashed var(--linha);
+  border-bottom: 1px dashed var(--linha);
+}
+
+.recibo-dado dt {
+  font-family: var(--fonte-recibo);
+  font-size: var(--texto-menor);
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--letra-carimbo);
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.recibo-dado dd {
+  margin: 0;
+  font-weight: var(--peso-forte);
+  overflow-wrap: anywhere;
+}
+
+.recibo-pergunta {
+  margin: var(--espaco-2) 0 0;
+  font-style: italic;
+  color: var(--tinta-suave);
+}
+

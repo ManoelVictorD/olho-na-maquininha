@@ -1,13 +1,31 @@
 // Teclado e movimento reduzido (ESP-16): skip link com âncora, foco
 // visível, atalhos documentados e prefers-reduced-motion no CSS.
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
-const css = readFileSync(join(process.cwd(), "src/index.css"), "utf8");
+// Estilos extraídos por responsabilidade (auditoria 2026-12-22):
+// a folha de entrada importa src/styles/*.css na ordem da cascata.
+const entrada = readFileSync(join(process.cwd(), "src/index.css"), "utf8");
+const importados = [...entrada.matchAll(/@import "\.\/styles\/([\w-]+\.css)";/g)].map(
+  (m) => m[1],
+);
+const emDisco = readdirSync(join(process.cwd(), "src/styles")).filter((n) =>
+  n.endsWith(".css"),
+);
+const css =
+  entrada +
+  importados
+    .map((n) => readFileSync(join(process.cwd(), "src/styles", n), "utf8"))
+    .join("\n");
 const app = readFileSync(join(process.cwd(), "src/ui/app.ts"), "utf8");
 
 const checagens = [
+  [
+    "imports cobrem todos os estilos em disco",
+    importados.length === emDisco.length &&
+      emDisco.every((n) => importados.includes(n)),
+  ],
   ["skip link para o conteúdo", html.includes('href="#conteudo"')],
   ["foco visível", css.includes(":focus-visible")],
   ["movimento reduzido", css.includes("prefers-reduced-motion")],
