@@ -71,7 +71,15 @@ function conferir(nome, ok, detalhe = "") {
 }
 
 async function prepararPagina(navegador, viewport) {
-  const contexto = await navegador.newContext({ viewport, bypassCSP: true });
+  // Movimento reduzido e fontes prontas antes da captura: a baseline
+  // precisa medir o desenho, nao o instante da animacao nem a troca
+  // de fonte (auditoria quintupla 2026-12-22, diff identico em duas
+  // execucoes do CI com a cascata CSS provada igual).
+  const contexto = await navegador.newContext({
+    viewport,
+    bypassCSP: true,
+    reducedMotion: "reduce",
+  });
   const pagina = await contexto.newPage();
   const mensagens = [];
   pagina.on("console", (msg) => mensagens.push(`${msg.type()}: ${msg.text()}`));
@@ -99,7 +107,16 @@ async function axe(pagina) {
 }
 
 async function compararScreenshot(pagina, nome) {
+  await pagina.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((r) =>
+      requestAnimationFrame(() => requestAnimationFrame(r)),
+    );
+  });
   const atual = await pagina.screenshot({ fullPage: false });
+  // Captura atual sempre gravada (gitignored) para o artefato do CI
+  // permitir regenerar a baseline no mesmo ambiente que reprova.
+  writeFileSync(join(BASELINES, `${nome}.atual.png`), atual);
   mkdirSync(BASELINES, { recursive: true });
   const caminho = join(BASELINES, `${nome}.png`);
   if (ATUALIZAR || !existsSync(caminho)) {

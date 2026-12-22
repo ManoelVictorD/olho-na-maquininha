@@ -2,6 +2,15 @@
 
 ## Não lançado
 
+- Gate visual determinístico após reprovação na auditoria quíntupla
+  de 22/12/2026: captura com movimento reduzido, fontes prontas e
+  dois quadros de assentamento, e artefato com as capturas atuais
+  quando o gate reprova. A cascata CSS extraída foi provada igual à
+  anterior e o diff se repetiu idêntico em duas execuções do CI
+  (desktop 2,812%, tablet 5,324%, mobile 8,101%): a baseline tinha
+  sido gerada fora do ambiente do CI e foi regenerada nele, sem
+  baixar o teto de diff nem afrouxar o gate.
+
 - Extração do monolito de estilo de 979 linhas reprovado em
   higiene-codigo-limpo na auditoria quíntupla de 22/12/2026: regras
   em src/styles/ por responsabilidade, importadas por src/index.css
