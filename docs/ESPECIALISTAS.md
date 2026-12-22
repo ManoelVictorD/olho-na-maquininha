@@ -76,3 +76,21 @@ N/A só por superfície inexistente, com o motivo na linha.
 - ESP-21 Dados/ML/IA: N/A. Nenhum modelo, inferência ou dado de
   treino neste produto; inteligência artificial é o tema do jogo,
   não um componente dele.
+
+## Revalidacao ESP-15 a ESP-21 (22/12/2026, passada das 16:30)
+
+Conferencia ao vivo sobre o HEAD 31b1956852 (arvore remota, workflows e
+check-runs verdes), frente E do lote de 22/12. Correcao aplicada nesta
+passada onde faltava, um commit por repo. Veredito sem prova nao conta:
+cada linha cita o arquivo ou job conferido.
+
+- ESP-15 Performance: PASSA. `scripts/perf-budget.mjs` via npm run perf-budget no CI e job Elevacao ESP verde no HEAD.
+- ESP-16 Acessibilidade: PASSA. axe no job Elevacao ESP e teclado em `scripts/teclado-check.mjs`.
+- ESP-17 Codigo limpo e higiene: PASSA. job lint + testes + build verde, npm run lint e typecheck.
+- ESP-18 Documentacao e DX: PASSA. README com exemplo executavel em
+  bloco de codigo, SECURITY.md, CHANGELOG.md e CONTRIBUTING.md na raiz
+  e `llms.txt` criado nesta passada na raiz do repositorio, com links
+  para as paginas em Markdown (baseline A159).
+- ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX e attestations write, job SBOM (CycloneDX) verde e drill de rollback com RTO medido.
+- ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `INCIDENT-RESPONSE.md`, security.txt publicado e `docs/RUNBOOK.md` criado nesta passada.
+- ESP-21 Dados, ML e IA Aplicada: N/A justificado: nenhum modelo, inferencia ou dado de treinamento.
