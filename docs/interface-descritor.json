@@ -1,11 +1,11 @@
 {
   "projeto": "olho-na-maquininha",
   "tipo": "jogo de cenas presenciais",
-  "arquetipo": "balcao de feira noturno com cena, maquininha de visor mono e tres decisoes solidas",
-  "layout": "cabecalho noturno ameixa, abas, placar em faixa, grade cena com maquininha e coluna de conferencias e decisoes, retorno abaixo",
+  "arquetipo": "turno no caixa visto de cima: trilho lateral com gaveta numerada, recibo serrilhado saindo do terminal, cupons de turno e teclas fisicas de decisao",
+  "layout": "trilho ameixa fixo a esquerda com marca, carimbo e gaveta 01 02 03; mesa pautada a direita com recibo sobre o terminal e cupons empilhados; na cena, placar em visor, conferencias no papel e tres teclas fisicas em linha; cenas e historico em livro-caixa com carimbo",
   "paleta": [
-    "#f6ecd9",
-    "#33123c",
+    "#f3e7cf",
+    "#2e1038",
     "#e8a812",
     "#14663c",
     "#b3261e"
@@ -14,9 +14,10 @@
     "Archivo Variable",
     "JetBrains Mono Variable"
   ],
-  "movimento": "animacao curta de retorno em CSS, movimento reduzido respeitado",
-  "objetoAssinatura": "maquininha com visor verde mono, valor combinado, cartao e teclado em grade",
+  "movimento": "cupom desliza ao passar o mouse, tecla fisica afunda ao apertar, bilhete de retorno imprime; movimento reduzido respeitado",
+  "objetoAssinatura": "terminal de maquininha com recibo termico serrilhado saindo do topo, visor verde mono e teclado fisico",
   "antiReferencias": [
+    "alto-risco-ou-nao e o molde caixa de heroi com abas, tres cartoes de veredito e botoes de sessao",
     "caixa de mensagens",
     "molde documental",
     "dashboard de cards",

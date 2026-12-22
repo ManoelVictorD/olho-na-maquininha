@@ -12,7 +12,7 @@ const checagens = [
   ["foco visível", css.includes(":focus-visible")],
   ["movimento reduzido", css.includes("prefers-reduced-motion")],
   ["atalhos 1, 2 e 3", app.includes('evento.key === "1"') && app.includes('evento.key === "3"')],
-  ["alvo de toque das decisões", css.includes("min-height: 64px")],
+  ["alvo de toque das decisões", css.includes("--alvo-tecla: 72px") && css.includes("min-height: var(--alvo-tecla)")],
 ];
 let falhou = false;
 for (const [nome, ok] of checagens) {

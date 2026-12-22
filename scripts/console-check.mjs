@@ -32,7 +32,7 @@ pagina.on("pageerror", (erro) => mensagens.push(`pageerror: ${erro.message}`));
 pagina.on("requestfailed", (req) => mensagens.push(`requestfailed: ${req.url()}`));
 
 await pagina.goto(url, { waitUntil: "networkidle" });
-await pagina.waitForSelector(".titulo");
+await pagina.waitForSelector(".marca-nome");
 await pagina.getByRole("button", { name: /Sessão curta/ }).click();
 for (let i = 0; i < 6; i += 1) {
   await pagina.getByRole("button", { name: /Pode pagar/ }).click();
@@ -48,4 +48,4 @@ if (mensagens.length > 0) {
   console.error(`Console não silencioso:\n${mensagens.join("\n")}`);
   process.exit(1);
 }
-console.log("Console silencioso: zero mensagens no jogo completo e nas abas.");
+console.log("Console silencioso: zero mensagens no jogo completo e nas seções.");

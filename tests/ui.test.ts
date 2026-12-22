@@ -38,7 +38,7 @@ describe("interface", () => {
     clicarPorTexto(raiz, "Sessão curta");
     expect(raiz.textContent).toContain("Sua decisão no balcão");
     expect(raiz.textContent).toContain("Visor da maquininha");
-    const marcas = raiz.querySelectorAll<HTMLInputElement>(".conferencia input");
+    const marcas = raiz.querySelectorAll<HTMLInputElement>(".confere-item input");
     expect(marcas).toHaveLength(3);
     marcas[0]!.click();
     marcas[1]!.click();
@@ -58,7 +58,7 @@ describe("interface", () => {
     clicarPorTexto(raiz, "Retomar a sessão");
     expect(raiz.textContent).toContain("Sua decisão no balcão");
     expect(raiz.textContent).toContain("Visor da maquininha");
-    const marcas = raiz.querySelectorAll<HTMLInputElement>(".conferencia input");
+    const marcas = raiz.querySelectorAll<HTMLInputElement>(".confere-item input");
     expect(marcas).toHaveLength(3);
     marcas[0]!.click();
     marcas[1]!.click();
@@ -75,12 +75,12 @@ describe("interface", () => {
     const raiz = montar();
     clicarPorTexto(raiz, "Cenas e fonte");
     expect(raiz.textContent).toContain("Febraban");
-    const busca = raiz.querySelector<HTMLInputElement>(".busca")!;
+    const busca = raiz.querySelector<HTMLInputElement>(".livro-busca")!;
     busca.value = "xyz-inexistente";
     busca.dispatchEvent(new Event("input", { bubbles: true }));
     expect(raiz.textContent).toContain("Nenhuma cena encontrada");
     clicarPorTexto(raiz, "Limpar a busca");
-    expect(raiz.querySelectorAll(".cartao-cena")).toHaveLength(18);
+    expect(raiz.querySelectorAll(".linha-cena")).toHaveLength(18);
   });
 
   it("histórico vazio convida a jogar; ilegível mostra erro com saída", () => {
@@ -151,14 +151,14 @@ describe("interface, caminhos restantes", () => {
   it("filtro por decisão e busca com resultado", () => {
     const raiz = montar();
     clicarPorTexto(raiz, "Cenas e fonte");
-    const seletor = raiz.querySelector<HTMLSelectElement>(".filtro")!;
+    const seletor = raiz.querySelector<HTMLSelectElement>(".livro-filtro")!;
     seletor.value = "conferir";
     seletor.dispatchEvent(new Event("change", { bubbles: true }));
-    expect(raiz.querySelectorAll(".cartao-cena")).toHaveLength(6);
-    const busca = raiz.querySelector<HTMLInputElement>(".busca")!;
+    expect(raiz.querySelectorAll(".linha-cena")).toHaveLength(6);
+    const busca = raiz.querySelector<HTMLInputElement>(".livro-busca")!;
     busca.value = "reflexo";
     busca.dispatchEvent(new Event("input", { bubbles: true }));
-    expect(raiz.querySelectorAll(".cartao-cena")).toHaveLength(1);
+    expect(raiz.querySelectorAll(".linha-cena")).toHaveLength(1);
   });
 
   it("Enter avança no retorno e P pausa e retoma", () => {
@@ -184,5 +184,34 @@ describe("interface, caminhos restantes", () => {
     expect(raiz.textContent).toContain("sessão curto");
     clicarPorTexto(raiz, "Apagar o histórico");
     expect(raiz.textContent).toContain("Nenhuma sessão registrada");
+  });
+});
+
+describe("regressão AUD-01 2026-12-22: arquétipo do alto-risco-ou-nao não volta", () => {
+  it("sem caixa de herói, abas, grade de vereditos nem botões de sessão do molde antigo", () => {
+    const raiz = montar();
+    // Esqueleto reprovado (semelhança 0,8485): header em caixa com selo
+    // no topo, abas, "Como funciona" em 3 cartões e 3 botões de sessão.
+    expect(raiz.querySelector("header")).toBeNull();
+    for (const classe of ["cabecalho", "faixa", "selo-lei", "abas", "aba", "painel", "regras", "regra", "niveis", "nivel", "teclado"]) {
+      expect(raiz.querySelector(`.${classe}`), classe).toBeNull();
+    }
+    // Identidade própria: trilho lateral, gaveta numerada, recibo
+    // serrilhado, terminal e cupons de turno.
+    expect(raiz.querySelector("aside.trilho")).not.toBeNull();
+    expect(raiz.querySelectorAll(".gaveta-item")).toHaveLength(3);
+    expect(raiz.querySelector(".recibo-inicio")).not.toBeNull();
+    expect(raiz.querySelector(".terminal")).not.toBeNull();
+    expect(raiz.querySelectorAll(".cupom-turno")).toHaveLength(3);
+    expect(raiz.querySelector("h1")?.closest("aside")).not.toBeNull();
+  });
+
+  it("cena usa recibo, terminal e teclas físicas, sem cartão de cena do molde antigo", () => {
+    const raiz = montar();
+    clicarPorTexto(raiz, "Sessão curta");
+    expect(raiz.querySelector(".cena-card")).toBeNull();
+    expect(raiz.querySelector(".decisao-btn")).toBeNull();
+    expect(raiz.querySelector(".recibo-cena")).not.toBeNull();
+    expect(raiz.querySelectorAll(".tecla-decisao")).toHaveLength(3);
   });
 });

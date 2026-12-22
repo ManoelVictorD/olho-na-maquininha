@@ -46,7 +46,7 @@ para o jogo não ensinar golpe velho como se fosse o de hoje.
 
 100% local, sem conta e sem coleta. Nenhuma resposta sai do navegador.
 O histórico de sessões fica só no armazenamento local do seu navegador
-e pode ser apagado na aba Meu histórico.
+e pode ser apagado na seção Meu histórico.
 
 ## Rodando localmente
 

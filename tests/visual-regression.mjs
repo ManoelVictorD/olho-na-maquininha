@@ -177,9 +177,9 @@ async function main() {
         `${nome} estado carregando no HTML`,
         html.includes('data-estado="pronto"') || html.includes("Carregando"),
       );
-      await pagina.waitForSelector(".titulo");
+      await pagina.waitForSelector(".marca-nome");
       await pagina.getByRole("button", { name: /Sessão completa/ }).click();
-      await pagina.waitForSelector(".cena-card");
+      await pagina.waitForSelector(".recibo-cena");
       const overflow = await semOverflow(pagina);
       conferir(
         `${nome} sem overflow horizontal`,
@@ -204,14 +204,14 @@ async function main() {
           height: 800,
         });
         await pagina.goto(base, { waitUntil: "networkidle" });
-        await pagina.waitForSelector(".titulo");
+        await pagina.waitForSelector(".marca-nome");
         await pagina.getByRole("button", { name: /Sessão curta/ }).click();
-        await pagina.waitForSelector(".decisao-btn");
+        await pagina.waitForSelector(".tecla-decisao");
         await pagina.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
         const overflow = await semOverflow(pagina);
         const menorAlvo = await pagina.evaluate(() =>
           Math.min(
-            ...[...document.querySelectorAll(".decisao-btn")].map(
+            ...[...document.querySelectorAll(".tecla-decisao")].map(
               (b) => b.getBoundingClientRect().height,
             ),
           ),
@@ -231,7 +231,7 @@ async function main() {
       ]) {
         const { pagina } = await prepararPagina(navegador, viewport);
         await pagina.goto(base, { waitUntil: "networkidle" });
-        await pagina.waitForSelector(".titulo");
+        await pagina.waitForSelector(".marca-nome");
         const overflow = await semOverflow(pagina);
         conferir(`${nome} sem overflow`, overflow.rolagemHorizontal <= 1);
         await pagina.close();
@@ -242,22 +242,22 @@ async function main() {
         height: 844,
       });
       await pagina.goto(base, { waitUntil: "networkidle" });
-      await pagina.waitForSelector(".titulo");
+      await pagina.waitForSelector(".marca-nome");
       await pagina.getByRole("button", { name: "Cenas e fonte" }).click();
       await pagina.getByLabel("Buscar cena").fill("xyz-inexistente");
       conferir(
         "estado vazio da busca",
-        (await pagina.locator(".vazio").count()) === 1,
+        (await pagina.locator(".livro-vazio").count()) === 1,
       );
       await pagina.evaluate(() =>
         window.localStorage.setItem("olho-na-maquininha:historico:v1", "{quebrado"),
       );
       await pagina.getByRole("button", { name: "Meu histórico" }).click();
-      conferir("estado erro do histórico", (await pagina.locator(".erro").count()) === 1);
+      conferir("estado erro do histórico", (await pagina.locator(".livro-erro").count()) === 1);
       await pagina.getByRole("button", { name: /Apagar e recomeçar/ }).click();
       conferir(
         "erro com recuperação para vazio",
-        (await pagina.locator(".vazio").count()) === 1,
+        (await pagina.locator(".livro-vazio").count()) === 1,
       );
       conferir("estados console zero", mensagens.length === 0, mensagens.join(" | "));
       await pagina.close();

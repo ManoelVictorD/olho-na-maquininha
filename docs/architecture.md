@@ -9,9 +9,9 @@ Jogo estático de página única, sem servidor e sem rede em tempo de uso.
 - `src/core/historico.ts`: histórico local validado, com limite e
   serialização segura.
 - `src/ui/dom.ts`: ajudantes de DOM sem innerHTML.
-- `src/ui/app.ts`: interface, abas, fases e teclado. Abaixo de 800
+- `src/ui/app.ts`: interface do turno no caixa, gaveta de seções, fases e teclado. Abaixo de 820
   linhas, sem monolito.
-- `src/index.css`: tokens e identidade de balcão de feira noturno.
+- `src/index.css`: tokens e identidade do turno no caixa.
 - `tests/visual-regression.mjs`: gate visual conjunto.
 - `scripts/`: console, performance, frescor, mutação, teclado, formato
   e links.

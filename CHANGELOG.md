@@ -1,5 +1,13 @@
 # Changelog
 
+## Não lançado
+
+- Redesenho da interface após reprovação do AUD-01 na auditoria
+  especializada de 22/12/2026: turno no caixa com trilho lateral,
+  recibo serrilhado, terminal, cupons de turno e teclas físicas,
+  sem o esqueleto compartilhado com alto-risco-ou-nao. Semelhança de
+  assinatura de 0,8485 para 0,1091.
+
 ## 1.0.0 · 22/12/2026
 
 - Nascimento no lote de 22/12/2026 do programa diário de projetos.
