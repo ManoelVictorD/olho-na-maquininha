@@ -1,5 +1,9 @@
 # Changelog
 
+## Nao lancado (2026-12-23)
+
+- passada ESP-01 a ESP-07: OST, Kano hipotese, CD3, contextos, ADR 0001, jornada, percurso cognitivo, camadas CSS por import, dados e mobile decididos.
+
 ## Não lançado
 
 - Gate visual determinístico após reprovação na auditoria quíntupla

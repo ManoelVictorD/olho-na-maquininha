@@ -39,3 +39,9 @@ registros, apagável pela interface. Nenhum dado sai do aparelho.
 
 Leitura valida campo a campo: registro adulterado ou antigo é
 descartado com aviso, nunca quebra a tela nem entra no placar.
+
+## Passada ESP-01 a ESP-07 de 2026-12-23, dados (ESP-06)
+
+Grao declarado: uma linha por cena no catalogo e uma linha por sessao concluida no historico local. Camada semantica: acerto, conferencia e patente tem definicao unica neste dicionario; placar, revisao e historico leem a mesma definicao. Dimensao de variacao lenta tipo 2: N/A por superficie inexistente, sem armazem analitico nem dimensao historica; cena corrigida entra com fonte e validade novas no catalogo versionado.
+
+Contrato de dados: campo novo ou renomeado atualiza este dicionario e o teste de contrato na mesma passada; divergencia entre dado e definicao reprova no CI onde ha suite de contrato.

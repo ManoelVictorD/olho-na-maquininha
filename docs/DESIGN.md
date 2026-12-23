@@ -106,3 +106,13 @@ hover, focus visível e active nos botões.
 
 `docs/interface-descritor.json` versiona o descritor para o detector
 de semelhança de arquétipo contra os irmãos do lote.
+
+## Passada ESP-01 a ESP-07 de 2026-12-23, UX e front (ESP-03 e ESP-04)
+
+Mapa de jornada (Gibbons, Nielsen Norman Group): ator, pessoa que paga com cartao na correria de dezembro. Fases: abrir o jogo; escolher a sessao; decidir cena a cena; ler a revisao; guardar a patente. Pontos de dor e oportunidade: dor maior na primeira decisao sob pressao do cronometro da cena; alivio na revisao que nomeia o sinal perdido. Sem evidencia inventada: jornada desenhada do fluxo real do produto, a validar com quem usa.
+
+Percurso cognitivo (Nielsen Norman Group) da tarefa principal, jogar a primeira cena e decidir entre pagar, conferir ou recusar, com as quatro perguntas em cada passo: a pessoa tenta alcancar o efeito certo; percebe que a acao esta disponivel; associa a acao ao efeito; entende o retorno e sabe que avancou. Falha em qualquer pergunta reprova o passo e corrige antes de fechar o fluxo; o fluxo atual responde as quatro com rotulo em pt-BR, alvo de toque e retorno de estado visivel, conferido contra a interface existente nesta passada.
+
+Divulgacao progressiva em dois niveis: a cena mostra valor, visor e cartao; o sinal explicado e o que fazer abrem na revisao e na gaveta de secoes, sem terceiro nivel. Sobreposicao nao modal: a gaveta de secoes e navegacao em fluxo; dica flutuante futura usa Popover API nativa com popovertarget e Escape, decisao registrada. Card sorting e tree testing: N/A sem navegacao profunda, tres secoes numeradas no trilho.
+
+Camadas de cascata CSS (MDN): ordem de camadas declarada uma unica vez na folha de entrada e regra de projeto dentro de camada nomeada, aplicado nesta passada; estilo fora de camada so com justificativa registrada aqui, e nao ha CSS de terceiro nesta interface. View Transitions e bfcache: progressive enhancement sem quebrar o fluxo, nenhum dos dois e requisito da tarefa principal; pagina estatica ou de uma tela nao ganha transicao que esconda estado.

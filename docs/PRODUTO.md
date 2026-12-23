@@ -45,3 +45,29 @@ sai do aparelho e toda cena explica o sinal em linguagem simples.
 Atendimento bancário, bloqueio real de cartão e qualquer pedido de
 senha. Na dúvida real, a orientação do jogo é parar, não digitar a
 senha e falar com o banco pelos canais oficiais.
+
+## Passada ESP-01 a ESP-07 de 2026-12-23, produto (ESP-01)
+
+Arvore de oportunidade e solucao (OST, Teresa Torres): resultado ligado a North Star, sessao concluida com revisao cena a cena lida ate o fim. Oportunidades derivadas da dor: o golpe acontece em segundos no balcao; regra generica nao vira reflexo; a vitima so percebe na fatura. Solucoes comparadas: cenas presenciais jogaveis com decisao em tres teclas e revisao (adotada); cartilha em texto com os cinco golpes (descartada, nao treina reflexo); video unico de alerta (descartada, nao deixa errar sem custo). Teste de suposicao: jogar a sessao curta e reler a revisao; hipotese de aceite: quem erra uma cena reconhece o sinal na revisao sem ajuda, a medir com pessoas antes de afirmar.
+
+Classificacao de Kano (Kano e outros, 1984), hipotese sem amostra coletada e sem coeficiente inventado, a validar com quem usa. Obrigatoria incompleta reprova o lancamento; indiferente e reversa nao entram sem justificativa registrada.
+
+| Funcionalidade | Classe de Kano |
+|---|---|
+| Cena com valor, visor, cartao e sinal explicado | Obrigatória |
+| Nunca pedir senha de verdade | Obrigatória |
+| Fonte e data em cada cena | Obrigatória |
+| Sessoes de 6, 12 e treino de 18 cenas | Desempenho |
+| Teclado 1, 2 e 3 com pausa | Desempenho |
+| Patente e placar de conferencias | Atrativa |
+| Revisao cena a cena ao fim | Atrativa |
+| Ranking publico com nome de quem joga | Indiferente |
+| Coletar dado de quem joga para telemetria | Reversa |
+
+Priorizacao por custo de atraso dividido pela duracao (CD3, Reinertsen): fila ordenada pela razao entre custo de atrasar e duracao ate resultado utilizavel. Sem medicao de custo por semana neste repositorio, nenhum numero e inventado; a ordem abaixo declara o motivo do custo e a classe de duracao, e vira numero quando houver base medida.
+
+| Ordem | Item | Custo de atrasar | Duracao |
+|---|---|---|---|
+| 1 | Frescor das cenas e da fonte | cena velha treina golpe que mudou | curta |
+| 2 | Novas cenas de golpe presencial | cada cena cobre um golpe a mais no balcao | media |
+| 3 | Modo de treino para equipe de caixa | amplia quem treina sem mudar o jogo | media |

@@ -3,10 +3,11 @@
    ordem exata da cascata original (extração do monolito de 979
    linhas reprovado em higiene-codigo-limpo, auditoria de
    2026-12-22). Mudar a ordem dos imports muda a cascata. */
-@import "./styles/fontes-tokens.css";
-@import "./styles/casca.css";
-@import "./styles/mesa-recibo.css";
-@import "./styles/terminal-cupons.css";
-@import "./styles/placar-decisoes.css";
-@import "./styles/bilhete-livro.css";
-@import "./styles/responsivo.css";
+@layer tokens, casca, mesa, terminal, placar, bilhete, responsivo;
+@import "./styles/fontes-tokens.css" layer(tokens);
+@import "./styles/casca.css" layer(casca);
+@import "./styles/mesa-recibo.css" layer(mesa);
+@import "./styles/terminal-cupons.css" layer(terminal);
+@import "./styles/placar-decisoes.css" layer(placar);
+@import "./styles/bilhete-livro.css" layer(bilhete);
+@import "./styles/responsivo.css" layer(responsivo);
