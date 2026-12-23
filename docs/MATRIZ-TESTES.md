@@ -35,3 +35,14 @@ somente por superfície inexistente, com motivo.
 Testes antecipatórios presentes: metamórfico, combinatório,
 proveniência e fuzz determinístico. Referência, decisão e evidência de
 cada escolha estão em docs/DESIGN.md e docs/ARSENAL-2026-12-22.md.
+
+## Confirmacao e regressao apos correcao (ESP-14, 2026-12-23)
+
+Criterio do catalogo inserido em 2026-12-22. Fonte: ISTQB Certified
+Tester Foundation Level Syllabus v4.0, secao 2.2.3. Toda correcao de
+defeito reexecuta o caso que falhou nas mesmas condicoes, provando a
+correcao, e roda a regressao por analise de impacto do entorno
+afetado, provando que a mudanca nao quebrou o resto. O caso que
+provou a correcao fica guardado na suite, nunca so no relatorio.
+Conferencia desta passada: nenhum GAP aberto real nesta matriz; cada
+camada tem teste com comando ou N/A por superficie inexistente.
