@@ -25,7 +25,7 @@ const ORDEM_CASCATA = [
 describe("estilos extraídos sem monolito (higiene-codigo-limpo)", () => {
   const entrada = readFileSync(join(RAIZ, "src/index.css"), "utf8");
   const importados = [
-    ...entrada.matchAll(/@import "\.\/styles\/([\w-]+\.css)";/g),
+    ...entrada.matchAll(/@import "\.\/styles\/([\w-]+\.css)"(?:\s+layer\([\w-]+\))?;/g),
   ].map((m) => m[1]);
 
   it("folha de entrada importa na ordem exata da cascata", () => {

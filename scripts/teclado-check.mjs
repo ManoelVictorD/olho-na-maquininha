@@ -7,7 +7,7 @@ const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
 // Estilos extraídos por responsabilidade (auditoria 2026-12-22):
 // a folha de entrada importa src/styles/*.css na ordem da cascata.
 const entrada = readFileSync(join(process.cwd(), "src/index.css"), "utf8");
-const importados = [...entrada.matchAll(/@import "\.\/styles\/([\w-]+\.css)";/g)].map(
+const importados = [...entrada.matchAll(/@import "\.\/styles\/([\w-]+\.css)"(?:\s+layer\([\w-]+\))?;/g)].map(
   (m) => m[1],
 );
 const emDisco = readdirSync(join(process.cwd(), "src/styles")).filter((n) =>
