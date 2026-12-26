@@ -71,3 +71,101 @@ Priorizacao por custo de atraso dividido pela duracao (CD3, Reinertsen): fila or
 | 1 | Frescor das cenas e da fonte | cena velha treina golpe que mudou | curta |
 | 2 | Novas cenas de golpe presencial | cada cena cobre um golpe a mais no balcao | media |
 | 3 | Modo de treino para equipe de caixa | amplia quem treina sem mudar o jogo | media |
+
+## ESP-01 Produto: práticas vigentes (passada de 26/12/2026)
+
+Registro de produto sem número inventado: hipótese aparece como hipótese, sem amostra, usuário ou métrica afirmada. Medição é local quando existir, sem telemetria de terceiros afirmada.
+
+### Feature toggles com ciclo de vida
+
+Fonte: Hodgson e Fowler, Feature Toggles. Todo toggle admitido tem tipo, dono, prazo ou condição de remoção e teste nos dois estados; experimento só liga com hipótese e métrica de guarda registradas antes.
+
+| Toggle | Tipo | Dono | Remoção | Teste nos dois estados |
+|---|---|---|---|---|
+| sessão curta de 6, completa de 12 e treino livre de 18 cenas | liberação | mantenedor | remover um formato se ele deixar de treinar decisão distinta | os três formatos decidem e revisam igual |
+| histórico local apagável no navegador | ops | mantenedor | sem remoção, é a prova local sem coleta revisada a cada formato novo | histórico apagado some e sessão nova registra do zero |
+
+### Árvore de oportunidade e solução (OST)
+
+North Star (definição registrada, sem telemetria afirmada): sessões de treino concluídas com revisão cena a cena lida até o fim, medida só no histórico local do navegador. Definição registrada sem telemetria coletada hoje; medição local, sem inventar dado.
+
+Oportunidades a partir da dor real:
+- golpe presencial acontece em segundos, na frente da vítima
+- regra genérica de conferir não vira reflexo no balcão
+- vítima só percebe na fatura ou no cartão trocado
+- cena velha treina golpe que já mudou
+
+Soluções comparadas:
+
+| Solução | Decisão | Motivo |
+|---|---|---|
+| cenas jogáveis com decisão em três teclas e revisão cena a cena | adotada | treina errar sem custo e reconhecer o sinal |
+| cartilha em texto com os cinco golpes | descartada | não treina reflexo sob pressão |
+| vídeo único de alerta | descartada | não deixa decidir nem errar sem custo |
+
+Hipótese e teste de suposição com limiar antes de construir: errar a cena e ler a revisão faz reconhecer o sinal na próxima cena sem ajuda. Teste: sessão curta de 6 cenas com revisão; limiar hipotético de explicar o sinal com as próprias palavras. Sem amostra coletada. Esta seção completa o Kano para 10 itens e o CD3 para 5 candidatos, preservando a passada de 23/12/2026 acima.
+
+### Kano (hipótese, sem amostra)
+
+Classificação hipotética com 2 itens por classe nas classes obrigatória, desempenho, atrativa, indiferente e reversa, sem questionário aplicado e sem coeficiente inventado. Regra de decisão: obrigatória incompleta reprova lançamento; indiferente e reversa só permanecem ou são recusadas com a justificativa registrada.
+
+| Funcionalidade | Classe Kano | Justificativa |
+|---|---|---|
+| cena com valor, visor, cartão e sinal explicado | obrigatória | sem os três conferíveis não há treino |
+| nunca pedir senha de verdade | obrigatória | pedir senha ensinaria o golpe |
+| decisão em três caminhos com consequência explicada | desempenho | quanto mais clara a decisão, maior o reflexo |
+| fonte e data em cada cena, com frescor que reprova no CI | desempenho | cena velha treina golpe mudado |
+| revisão cena a cena ao fim da sessão | atrativa | é onde o erro vira aprendizado |
+| patente e placar de conferências | atrativa | recompensa conferir, não só acertar |
+| ranking público com nome de quem joga | indiferente | não treina reflexo; justificativa registrada |
+| tema visual sazonal fora da cena | indiferente | não decide o golpe; mantido só com custo baixo |
+| coletar dado de quem joga para telemetria | reversa | anula o 100% local; recusada |
+| simular pedido de senha como parte do jogo | reversa | normalizaria digitar senha; recusado |
+
+### CD3: custo de atraso dividido pela duração
+
+Custo de atraso por semana em ordem de grandeza declarada como estimativa de produto, unidade relativa de 1 a 10, sem dado financeiro medido. Duração até resultado utilizável em semanas. Fila ordenada da maior para a menor razão; dependência obrigatória e item de data fixa não são substituídos pela razão.
+
+| Item candidato | Custo de atraso por semana (estimativa) | Duração até utilizável (semanas) | CD3 |
+|---|---:|---:|---:|
+| frescor das cenas e da fonte antes do vencimento declarado | 10 | 1 | 10,00 |
+| novas cenas de golpe presencial com fonte datada | 8 | 2 | 4,00 |
+| modo de treino para equipe de caixa | 6 | 2 | 3,00 |
+| revisão guiada só das cenas erradas | 5 | 2 | 2,50 |
+| resumo imprimível dos sinais para a loja | 4 | 2 | 2,00 |
+
+### Pré-mortem
+
+Premissa: daqui a um ano o produto fracassou de forma espetacular e pública. Causas plausíveis específicas, cada uma convertida em mitigação, sinal de alerta precoce ou decisão registrada, com dono:
+
+- Causa: fonte vence e o jogo ensina golpe velho como atual. Resposta: mitigação: validade declarada e CI que reprova no vencimento; dono: mantenedor.
+- Causa: jogador decora a cena em vez de aprender o sinal. Resposta: sinal precoce: revisão pergunta o sinal, não a resposta; decisão: variar cena e valor; dono: mantenedor.
+- Causa: empresa usa o jogo como garantia contra golpe. Resposta: mitigação: limite dito de treino didático e orientação do banco; dono: mantenedor.
+- Causa: cena é lida como pedido de senha de verdade. Resposta: mitigação: nenhuma cena pede senha e o aviso é explícito; dono: mantenedor.
+- Causa: histórico local é confundido com coleta. Resposta: mitigação: histórico só no navegador e apagável na tela; dono: mantenedor.
+
+### Mapeamento de suposições
+
+Cada crença classificada em desejabilidade, viabilidade ou factibilidade e posicionada por importância e evidência observável. O quadrante importante e sem evidência é testado primeiro; opinião sem observação conta como ausência de evidência.
+
+| Suposição | Tipo | Importância | Evidência | Teste do quadrante importante sem evidência | Decisão registrada |
+|---|---|---|---|---|---|
+| treinar cena jogável cria reflexo melhor que ler regra | desejabilidade | alta | baixa | sessão curta seguida de cena nova do mesmo sinal | perseverar se reconhecer o sinal; pivotar a cena se decorar |
+| revisão cena a cena é lida até o fim | desejabilidade | alta | baixa | observar a revisão no histórico local de exemplo | perseverar; encurtar a revisão se abandonar |
+| três decisões bastam para o balcão real | viabilidade | média | baixa | classificar cenas de exemplo nos três caminhos | perseverar; ajustar caminho se houver cena órfã |
+| fonte datada mantém as cenas atuais com revisão curta | factibilidade | alta | média | revisar uma cena contra a fonte e medir o esforço | perseverar se o ciclo for curto |
+| equipe de caixa treina no mesmo jogo do cliente | desejabilidade | média | baixa | sessão completa observada como treino de equipe | perseverar; criar modo próprio se faltar |
+| jogo local sem conta é aceito sem cadastro | viabilidade | média | média | jogar do início ao fim sem conta | perseverar local; não criar conta sem necessidade |
+
+### Mapa de impacto
+
+Objetivo mensurável no centro, atores que podem ajudar ou bloquear, impacto como mudança de comportamento observável, entregável ligado a impacto nomeado e suposição testável, sem entrega órfã. Fonte: Gojko Adzic, Impact Mapping. Replanejamento registrado quando o impacto for atingido ou a entrega não mover o comportamento.
+
+Objetivo: sessões de treino concluídas com revisão cena a cena lida até o fim, medida só no histórico local do navegador.
+
+| Ator | Impacto (comportamento observável) | Entregável | Suposição testável |
+|---|---|---|---|
+| quem paga com cartão | confere valor, visor e cartão antes da senha | cenas com revisão cena a cena | o treino vira reflexo no balcão |
+| equipe de caixa | reconhece o sinal e para a operação a tempo | modo de treino para equipe | a mesma cena serve aos dois lados |
+| empresa que treina equipe | aplica sessão curta sem coletar dado de ninguém | histórico local apagável | treino sem coleta é aceito |
+| mantenedor | renova cena e fonte antes do vencimento | frescor que reprova no CI | a validade dispara a revisão |
