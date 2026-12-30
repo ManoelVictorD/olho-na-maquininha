@@ -134,3 +134,19 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `36a795221d6cc597064
 ## ESP-01 Produto, passada de 29/12/2026
 
 Base relida no remoto antes da edição: `639579cc2dee` (`639579cc2dee05dbcca474c81e6b311429481e18`). Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: teste de porta falsa com funcionalidade candidata específica deste produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada da porta ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, perfil e amostra alvo como estimativa, as quatro perguntas abertas, critério para resposta inválida fora das curvas, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo somente como referência de percepção e decisão cruzada com custo, margem e teste real de compra. Nenhum número, demanda, amostra ou preço inventado como fato; estimativa declarada como estimativa e coleta não executada registrada como tal. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada ESP-08 a ESP-14 de 2026-12-30 (13:30, frente A, práticas A196)
+
+Base relida no remoto antes da edição: `ae1dd55e57be24b03ca60f41b5736e0a07839dfc`. ESP-10 PASSA em `docs/SLO.md`: queima do orçamento de 0,5% em
+janelas longa e curta, com a granularidade honesta da sonda
+horária e tarefa priorizada já na segunda falha do mês. ESP-13
+PASSA em `PRIVACY.md` sobre o histórico local de sessões, sem
+cópia fora do navegador. ESP-14 PASSA em `tests/pares-a196.test.ts`
+com pares de nível, semente, acerto e conferências. ESP-08 N/A:
+jogo de navegador sem aplicativo desktop para macOS, buscado em
+dependências e empacotamento. ESP-09 N/A: nenhum firmware ou
+dispositivo próprio, a maquininha é cena do jogo, não hardware.
+ESP-11 N/A: sem servidor nem rota que mude estado, nada para
+adulterar método. ESP-12 N/A: nenhuma vulnerabilidade confirmada
+própria no histórico nem no SECURITY.md até esta base.
+Sem declaração de conformidade integral da frota.
