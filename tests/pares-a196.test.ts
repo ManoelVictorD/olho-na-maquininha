@@ -9,7 +9,7 @@ describe("pares de parâmetros do jogo (A196)", () => {
     const sementes = [1, 42, 2026];
     const acertos = [true, false];
     const conferencias = [0, 1, 3, 9];
-    const dominios = [niveis, sementes, acertos, conferencias] as const;
+    const tamanhos = [niveis.length, sementes.length, acertos.length, conferencias.length];
     const pares = new Set<string>();
     for (const nivel of niveis)
       for (const semente of sementes)
@@ -28,7 +28,7 @@ describe("pares de parâmetros do jogo (A196)", () => {
           }
     let esperado = 0;
     for (let i = 0; i < 4; i++)
-      for (let j = i + 1; j < 4; j++) esperado += dominios[i].length * dominios[j].length;
+      for (let j = i + 1; j < 4; j++) esperado += (tamanhos[i] ?? 0) * (tamanhos[j] ?? 0);
     expect(pares.size).toBe(esperado);
   });
 });
