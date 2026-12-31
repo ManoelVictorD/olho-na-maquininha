@@ -55,3 +55,12 @@ perdido), tempo até detectar e tempo até rearmar depois da
 recuperação; limiar sem essas quatro medidas revisadas na rotação
 de especialistas é considerado não calibrado. Fonte do método:
 Google SRE Workbook, capítulo 5, Alerting on SLOs.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-31)
+
+Pessoa chamada apenas com o jogo publicado inacessivel ou ensinando
+a decisao errada numa cena, existindo correcao imediata possivel
+(republicar, reverter a cena, tirar a versao do ar) e gente jogando
+naquele periodo de compras. Falha passageira de sonda vira tarefa:
+chamado fora de hora por ruido faz o proximo alerta, o da cena que
+ensina a entregar a senha, ser tratado como mais um exagero.

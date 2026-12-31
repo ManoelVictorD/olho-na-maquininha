@@ -150,3 +150,25 @@ ESP-11 N/A: sem servidor nem rota que mude estado, nada para
 adulterar método. ESP-12 N/A: nenhuma vulnerabilidade confirmada
 própria no histórico nem no SECURITY.md até esta base.
 Sem declaração de conformidade integral da frota.
+
+## ESP-15 a ESP-21 (2026-12-31)
+
+Aqui o prejuizo acontece em segundos, com a maquininha na mao e a
+senha digitada: o jogo treina o olho antes desse instante. Matriz
+conferida nesta passada:
+
+| Pratica | Veredito | Evidencia |
+| --- | --- | --- |
+| ESP-15 imagem responsiva | N/A | busca por img, picture, fundo raster e new Image sem imagem de conteudo; cena desenhada na pagina e captura so no README |
+| ESP-16 titulo por vista | PASSA | index.html intitula a conferencia antes da senha; cenas sao etapas da mesma tela |
+| ESP-17 excecao nao ignorada | PASSA | registro do service worker justificado no lugar; arquivo ilegivel do check-links idem |
+| ESP-18 ambiente documentado | PASSA | .env.example novo so com variaveis de ferramenta; .env ja protegido no .gitignore |
+| ESP-19 revisao de dependencia | PASSA | dependency review so em pull_request, fail-on-severity high, action fixada por SHA |
+| ESP-20 alerta acionavel | PASSA | criterio de chamado proprio em docs/SLO.md para o jogo publicado |
+| ESP-21 esquema de dados de modelo | N/A | sem treino, inferencia ou biblioteca de modelo; cenas e vereditos sao regras escritas |
+
+Nao ha conta, servidor nem segredo para documentar: o exemplo de
+ambiente cobre apenas o navegador das conferencias e a regravacao
+deliberada das baselines. As cenas do golpe sao composicao da
+propria pagina, sem fotografia de conteudo, e nenhum veredito do
+jogo nasce de modelo estatistico.

@@ -2,6 +2,7 @@ import "./index.css";
 import { montarApp } from "./ui/app";
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  // Sem service worker o jogo segue online; falha aqui nao bloqueia.
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 
