@@ -179,3 +179,116 @@ Funcionalidade candidata, ainda sem demanda provada: modo treino para equipe de 
 ### Sensibilidade de preço de Van Westendorp
 
 Decisão de preço ainda sem faixa provada. Conceito precificado, declarado antes da coleta: pacote de treinamento para loja, com cenas por época do ano, roteiro para o responsável aplicar e resumo da turma. Unidade de cobrança: reais por loja, por ciclo de treinamento da equipe de caixa. Perfil de quem responde: dono de loja, gerente e responsável por treinar equipe que recebe pagamento com cartão. Tamanho da amostra planejado: estimativa de planejamento: 25 respostas válidas antes de ler qualquer faixa. As quatro perguntas abertas, nesta ordem de leitura: a que preço isso seria barato demais, a ponto de duvidar da qualidade; a que preço seria barato; a que preço seria caro; a que preço seria caro demais para considerar. Resposta fora da ordem crescente entre as quatro conta como inválida, registrada com o motivo e fora das curvas, pelo critério declarado aqui antes da coleta. Com as respostas válidas, as curvas acumuladas das quatro respostas definem a faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; o ponto de indiferença e o ponto ótimo entram somente como referência de percepção, nunca como demanda provada. A decisão final cruza a faixa com custo, margem e teste real de compra antes de qualquer preço publicado. Registro: coleta não executada até 29/12/2026; conceito, unidade, perfil e amostra planejada ficam registrados aqui, e respostas inválidas, curvas, os quatro pontos e a decisão tomada entram nesta seção quando a coleta rodar. Nenhum preço, demanda ou resultado fica afirmado sem essa prova.
+
+## Escolha, prazo, pontuação, metas e jornada, 02/01/2027
+
+### Análise conjunta de escolha
+
+Decisão que esta análise sustenta: montar o treino de cenas presenciais mantido sem adivinhar o que educador e instituição valorizam entre cena nova, acessibilidade e uso em turma. Em vez de perguntar atributo por atributo, a pessoa escolhe entre perfis completos combinados, e a troca aceita em cada escolha revela o peso de cada atributo.
+Quem escolhe: educador, associação e empresa que treinam comprador, idoso e funcionário contra o golpe presencial da maquininha, do cartão trocado e do presente na entrega. Só entra na amostra quem vive a situação descrita, com triagem registrada junto das respostas.
+Atributos e níveis, tirados do produto real e das candidatas registradas neste documento:
+
+- cenas do treino: as 18 atuais mais cenas novas a cada lista oficial de golpes; ou só as 18 mantidas; ou cena única de exemplo.
+- forma de decidir: três decisões com conferências marcadas de valor, visor e cartão; ou só certo e errado; ou só leitura de dicas.
+- acessibilidade: toque, teclado e leitor de tela, com foco visível e movimento reduzido; ou só toque; ou só mouse.
+- uso em turma: modo projetor com sessão curta de 6 cenas e revisão cena a cena; ou só jogo individual; ou só placar final.
+- preço do pacote de treino por ano: menor, intermediário ou maior dentro da faixa que a coleta de sensibilidade de preço indicar, sem valor fechado antes dela.
+
+Proibição declarada antes de montar os perfis: nenhum perfil pede senha de verdade, imita aplicativo ou marca de banco, ou coleta resposta de quem joga, porque treinar o olho antes da senha não pode virar coleta de dado. Combinação proibida não entra em perfil nenhum, nem para testar limite.
+Tarefa de escolha: em cada tarefa, dois ou três perfis completos lado a lado, mais a opção de não escolher nenhum. Estimativa de planejamento: 10 tarefas por pessoa, ordem dos perfis variando entre pessoas e perfil repetido de conferência no meio, sem aviso.
+Hipótese declarada antes da coleta: cena presencial realista com a pergunta-chave para a próxima compra pesa mais que placar e patente, e decidir entre pagar, parar ou recusar é o coração do treino. Hipótese é aposta registrada, não resultado.
+Amostra alvo: estimativa de planejamento de 20 pessoas válidas do perfil acima, antes de ler qualquer utilidade. Não é contagem de gente já ouvida.
+Leitura, só depois da coleta: utilidades parciais por nível e importância relativa de cada atributo, com a incerteza declarada ao lado. Simulação de perfil novo só dentro dos níveis testados, nunca extrapolando nível que ninguém escolheu. A decisão final cruza utilidade e importância com o custo de construir e manter cada nível e com teste real de uso ou de compra, porque escolha declarada em tarefa não é compra.
+Registro: análise não executada até 02/01/2027, sem coleta, sem respondente e sem utilidade calculada. Nenhum número de demanda, preferência ou preço é afirmado aqui. Quando a coleta rodar, amostra real, tarefas aplicadas, utilidades parciais, importância relativa, simulações dentro dos níveis testados e a decisão tomada entram nesta seção, e a hipótese acima é conferida contra o resultado.
+
+### Priorização MoSCoW por prazo fixo
+
+Prazo fechado nomeado: a versão do treino para o ano todo fechada em quatro semanas contadas da abertura do ciclo, saindo do recorte só de Natal. A data não se move quando o trabalho aperta; quem cede é o escopo, rebaixando ou cortando requisito pelas categorias abaixo. Nenhuma data de cliente, demanda, usuário, métrica ou preço é afirmada como fato: o marco é do próprio produto e a classificação vale para esse prazo.
+Repartição do esforço do prazo, como estimativa de planejamento: Must Have com 55 por cento, no teto de sessenta por cento ou abaixo dele; Should Have com 25 por cento; Could Have com 20 por cento, em torno de vinte por cento como contingência que absorve atraso sem tocar no núcleo. Must Have só entra quando, sem o item, a entrega perde o sentido ou fica ilegal, insegura ou inviável.
+
+#### Must Have, sem o qual a entrega não sai neste prazo
+
+- cenas com valor combinado, visor da maquininha e lugar do cartão visíveis antes da decisão: sem os três sinais na tela, não há olho para treinar.
+- três decisões, pode pagar, pare e confira e recuse e saia, com a explicação do sinal em linguagem simples: é a decisão real da feira, da loja, do restaurante e da entrega.
+- fonte com validade declarada e CI reprovando quando ela vencer: jogo que ensina golpe velho como se fosse o de hoje perde a confiança.
+
+#### Should Have, importante e cortável se o prazo apertar
+
+- sessões de 6, 12 e 18 cenas com placar, pontos por conferência e revisão cena a cena: sessão curta cabe na aula e a revisão grava o sinal que escapou.
+- teclado completo, 1, 2, 3, P e Enter, com leitor de tela e movimento reduzido: treino contra golpe precisa incluir quem não usa mouse.
+
+#### Could Have, contingência em torno de vinte por cento do esforço
+
+- patente de progressão e sequência de acertos: dá motivo para voltar e entra com folga no prazo.
+- histórico de sessões só no navegador, apagável pela pessoa: mostra a evolução sem coletar nada de ninguém.
+
+#### Won't Have this time, exclusão registrada para este prazo
+
+- simulação de aplicativo de banco pedindo senha ou código: pedir credencial em treino ensina o comportamento errado e cria risco real.
+- coleta de resposta, nome ou desempenho identificado de quem jogou: dado de quem treina não é necessário para treinar o olho.
+
+Item novo que aparecer no meio do prazo entra na fila e não empurra a data: quem cede é o escopo, nunca o prazo nomeado acima. Mudança de categoria só com registro datado nesta seção e motivo escrito, para a exclusão registrada não voltar por conversa informal.
+
+### Pontuação RICE das iniciativas candidatas
+
+O golpe presencial acontece em segundos, com a vítima olhando para a maquininha. As candidatas foram ordenadas por gravar a conferência de valor, visor e cartão antes da senha.
+
+Período nomeado: primeiro trimestre de 2027. Alcance em sessões de treino estimadas no cenário de planejamento: número declarado como estimativa de planejamento para comparar candidatas, nunca métrica de usuário, demanda ou receita afirmada como fato, porque não há medição de uso registrada neste documento. Impacto por pessoa na escala fixa de 3 maciço, 2 alto, 1 médio, 0,5 baixo e 0,25 mínimo. Confiança em 100, 80 ou 50 por cento conforme a evidência da estimativa. Esforço total de produto, design e engenharia em pessoas-mês, com mínimo de meio mês. Fórmula refeita em cada linha: pontuação igual a alcance vezes impacto vezes confiança, dividido pelo esforço.
+
+| Iniciativa candidata | Alcance estimado | Impacto | Confiança | Esforço em pessoas-mês | Pontuação RICE |
+|---|---|---|---|---|---|
+| cenas de Pix presencial com QR trocado e comprovante falso na tela do golpista | 750 | 2 | 80 por cento | 1 | 1200 |
+| modo turma para projetor, com a cena grande e a decisão votada em voz alta | 600 | 1 | 80 por cento | 1 | 480 |
+| cenas novas de entrega e presente fora da época de Natal, com fonte atualizada | 550 | 1 | 80 por cento | 1 | 440 |
+| narração em áudio de cada cena para quem lê com dificuldade | 650 | 2 | 50 por cento | 1,5 | 433,3 |
+| revisão espaçada das cenas erradas, voltando dias depois no mesmo aparelho | 500 | 1 | 80 por cento | 1 | 400 |
+
+Motivo de cada estimativa, na mesma ordem da tabela:
+
+- cenas de Pix presencial com QR trocado e comprovante falso na tela do golpista: o pagamento mudou do cartão para o Pix e o olho precisa mudar junto.
+- modo turma para projetor, com a cena grande e a decisão votada em voz alta: treino em grupo alcança quem não joga sozinho no celular.
+- cenas novas de entrega e presente fora da época de Natal, com fonte atualizada: golpe de entrega não espera dezembro para acontecer.
+- narração em áudio de cada cena para quem lê com dificuldade: idoso com baixa visão é alvo preferido do visor quebrado.
+- revisão espaçada das cenas erradas, voltando dias depois no mesmo aparelho: sinal esquecido na semana seguinte não protege na compra seguinte.
+
+Ordenação resultante: 1º cenas de Pix presencial com QR trocado e comprovante falso na tela do golpista (1200); 2º modo turma para projetor, com a cena grande e a decisão votada em voz alta (480); 3º cenas novas de entrega e presente fora da época de Natal, com fonte atualizada (440); 4º narração em áudio de cada cena para quem lê com dificuldade (433,3); 5º revisão espaçada das cenas erradas, voltando dias depois no mesmo aparelho (400). Limiar de corte deste ciclo: pontuação de 300 ou mais entra no próximo ciclo, o que seleciona 5 de 5 candidatas; abaixo do limiar, a iniciativa fica na fila e só sobe com estimativa nova registrada. A ordem não é regra rígida diante de dependência obrigatória ou item indispensável: item fora da ordem exige motivo escrito e datado nesta seção, e a tabela é reavaliada quando qualquer estimativa mudar.
+
+### OKR do ciclo
+
+O rumo do ciclo é a pessoa conferir valor, visor e cartão antes de digitar a senha, em qualquer compra presencial. Placar bonito com cena desatualizada reprova o objetivo.
+
+Ciclo declarado: primeiro trimestre de 2027. Objetivo qualitativo: comprador confere valor, visor e cartão antes da senha e recusa sem medo quando algo não bate.
+Resultados-chave mensuráveis, cada um com valor de partida verificável no estado atual do produto, meta do ciclo e evidência fácil de conferir. Nenhum cliente, demanda ou métrica de uso é inventado como fato: partida é o que o repositório mostra hoje e meta é compromisso de produto, não promessa a terceiro.
+
+- Resultado-chave 1: cenas de treino equilibradas entre as três decisões. Partida: 18 cenas, 6 por decisão, em sessões de 6, 12 e 18. Meta: 24 cenas mantendo o equilíbrio entre pagar, parar e recusar. Evidência: contagem das cenas por decisão no repositório e na suíte.
+- Resultado-chave 2: fontes dos golpes dentro da validade declarada. Partida: lista da Febraban de 17/12/2026 com validade até 17/06/2027 e CI reprovando no vencimento. Meta: 0 dias de fonte vencida sem revisão ao longo do ciclo. Evidência: registro de frescor e CI verde sem exceção de vencimento.
+- Resultado-chave 3: dados de quem joga coletados ou enviados durante a sessão inteira. Partida: jogo 100 por cento local, histórico só no navegador e apagável. Meta: 0 envios e 0 campos de dado pessoal na versão entregue. Evidência: auditoria de rede e de formulário amarrada à versão publicada.
+
+Conferência ao longo do ciclo registrada e datada nesta seção, sem transformar a lista em lista de tarefas: resultado-chave descreve resultado, não atividade. Ao fim do ciclo, nota de 0 a 1 por resultado a partir da evidência, com média em torno de 0,6 a 0,7 tratada como sinal de ambição saudável e nota cheia repetida tratada como meta pouco ambiciosa para o ciclo seguinte. A nota nunca avalia pessoa.
+
+### Mapeamento de histórias do usuário (story mapping, A206)
+
+Pessoa da história: compradora na feira e na entrega em casa, com o cartão na mão e pressa atrás dela na fila. Começo nomeado: ouvir o valor combinado e ver a maquininha estendida. Fim nomeado: pagar só com tudo conferido, ou recusar e sair com o cartão na mão. A espinha dorsal abaixo conta os passos na ordem em que a pessoa os vive, da esquerda para a direita, cada passo com frase curta de verbo e não nome de funcionalidade. Os detalhes pendurados em cada passo vão de cima para baixo, do indispensável ao refinamento, e os cortes horizontais formam fatias de entrega que atravessam a jornada inteira em vez de entregar uma parte perfeita com o resto faltando.
+
+1. Olhar o valor e o visor:
+   - comparar o combinado com o que a maquininha mostra.
+   - desconfiar de visor quebrado ou apagado.
+2. Proteger o cartão:
+   - manter o cartão na própria mão e no próprio olho.
+   - recusar troca de cartão depois da senha.
+3. Decidir sem pressa:
+   - escolher entre pode pagar, pare e confira e recuse e saia.
+   - marcar as conferências feitas antes de decidir.
+4. Entender o sinal:
+   - ler a explicação em linguagem simples.
+   - guardar a pergunta-chave para a próxima cena.
+5. Repetir até virar reflexo:
+   - revisar cena a cena o que escapou.
+   - jogar a sessão seguinte com cenas novas.
+
+Cortes de entrega, do esqueleto que anda ao refinamento:
+- Esqueleto que anda: uma cena completa, da maquininha à decisão explicada, com valor, visor e cartão conferíveis.
+- Fatia seguinte: sessões de 6, 12 e 18 cenas com placar, revisão e teclado completo.
+- Fatia posterior: cenas de Pix presencial, modo turma para projetor e narração em áudio.
+
+Lacuna nomeada no mapa: o Pix presencial ainda não tem cena própria; o olho treinado no cartão precisa aprender o QR trocado. Lacuna escrita é trabalho visível na fila, nunca passo escondido da jornada. Quando um passo mudar de lugar ou uma fatia for cortada, o mapa é atualizado nesta seção com data e motivo, e a fatia entregue continua atravessando a história do começo ao fim.
